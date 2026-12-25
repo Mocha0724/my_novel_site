@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>万卷书库 - 全网小说书目索引</title>
+<meta name="description" content="万卷书库：聚合各小说网站的书目信息，按传统门户方式分类索引与检索。只收录书目与原文链接，不存储正文。">
+<link rel="stylesheet" href="./css/style.css">
+<script>
+  /* 首屏前应用已保存的皮肤，避免闪烁 */
+  (function () {
+    try {
+      var q = new URLSearchParams(location.search).get('theme');
+      var t = q || localStorage.getItem('wjsk_theme');
+      if (t === 'modern' || t === 'classic') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <span id="top-stats">正在加载书目统计…</span>
+    <span class="topbar-right">本站只收录书目与原文链接，不存储任何正文　|　<a href="#/about">收录说明</a></span>
+  </div>
+</div>
+
+<header class="header">
+  <div class="wrap header-in">
+    <div class="logo">
+      <a href="#/">万卷书库</a>
+      <small>全网小说书目索引 · 十年老站的样子</small>
+    </div>
+    <form class="search" id="search-form" autocomplete="off">
+      <input type="search" id="search-input" placeholder="书名 / 作者 / 拼音首字母，如 gmzz" aria-label="搜索书名、作者或拼音首字母">
+      <button type="submit">搜 索</button>
+      <div class="hot-words">热搜：
+        <a href="#/search?q=玄幻">玄幻</a>
+        <a href="#/search?q=仙侠">仙侠</a>
+        <a href="#/search?q=都市">都市</a>
+        <a href="#/search?q=诡秘">诡秘</a>
+        <a href="#/search?q=重生">重生</a>
+      </div>
+    </form>
+  </div>
+</header>
+
+<nav class="mainnav" id="mainnav">
+  <div class="wrap nav-in">
+    <a href="#/" data-nav="home">首 页</a>
+    <a href="#/c/all?ch=男生">男生频道</a>
+    <a href="#/c/all?ch=女生">女生频道</a>
+    <a href="#/rank">排行榜</a>
+    <a href="#/c/all?sort=new">最新入库</a>
+    <a href="#/about">AI 标注说明</a>
+    <button type="button" class="theme-toggle" id="theme-toggle" title="切换页面皮肤（不改变分类动线）">换新版皮肤</button>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="crumb" id="crumb"></div>
+  <div class="layout">
+    <aside class="col-left" id="col-left"></aside>
+    <main class="col-center" id="center"><div class="box"><div class="boxbody">加载中…</div></div></main>
+    <aside class="col-right" id="col-right"></aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>万卷书库 · 只做书目索引，不提供任何小说正文在线阅读。所有书名、作者、简介等信息的版权归原网站及作者所有，点击「去原站阅读」将跳转至来源站点。</p>
+    <p id="foot-meta">数据来源：各小说网站公开列表页 · 站点地图见「收录说明」</p>
+  </div>
+</footer>
+
+<script src="./js/app.js"></script>
+</body>
+</html>

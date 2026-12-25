@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.DS_Store
+
+# 工作数据（原始抓取、AI 打分缓存、主数据）不进仓库，由 Actions 每次运行时重新生成
+data/
+
+# 本地临时
+_probe/
+node_modules/
+
+# 预览截图
+preview/

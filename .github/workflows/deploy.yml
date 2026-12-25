@@ -1,0 +1,78 @@
+name: crawl-build-deploy
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # 每周一 03:00 UTC（北京时间 11:00）自动更新书目
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+    inputs:
+      pages:
+        description: "每个列表入口翻页数"
+        required: false
+        default: "2"
+      detail_limit:
+        description: "每站详情页补全条数"
+        required: false
+        default: "80"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Crawl book metadata (no full text)
+        # 采集失败（站点改版/限流）不阻断部署，继续用仓库里已有的数据构建
+        continue-on-error: true
+        env:
+          PYTHONUNBUFFERED: "1"
+          NOVELINDEX_UA: ${{ vars.NOVELINDEX_UA }}
+        run: |
+          python3 -m crawler.pipeline \
+            --sites qimao,qidian,ciweimao,sfacg \
+            --pages "${{ github.event.inputs.pages || '2' }}" \
+            --detail-limit "${{ github.event.inputs.detail_limit || '80' }}" \
+            --delay 1.2
+
+      - name: Optional AI sampling score
+        if: ${{ secrets.AI_SCORING_API_KEY != '' }}
+        continue-on-error: true
+        env:
+          AI_SCORING_API_KEY: ${{ secrets.AI_SCORING_API_KEY }}
+          AI_SCORING_API_BASE: ${{ vars.AI_SCORING_API_BASE || 'https://api.openai.com/v1' }}
+          AI_SCORING_MODEL: ${{ vars.AI_SCORING_MODEL || 'gpt-4o-mini' }}
+        run: python3 -m crawler.ai_score --limit 300
+
+      - name: Build normalized shards + search index
+        run: python3 -m crawler.build_data
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
