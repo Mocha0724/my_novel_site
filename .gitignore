@@ -11,3 +11,6 @@ node_modules/
 
 # 预览截图
 preview/
+
+# 工作区私有（会话日志等）
+.workbuddy/
