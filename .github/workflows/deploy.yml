@@ -41,7 +41,8 @@ jobs:
         continue-on-error: true
         env:
           PYTHONUNBUFFERED: "1"
-          NOVELINDEX_UA: ${{ vars.NOVELINDEX_UA }}
+          # 不设时用默认桌面浏览器 UA；需要声明身份可配置仓库变量 NOVELINDEX_UA（见 README）
+          NOVELINDEX_UA: ${{ vars.NOVELINDEX_UA || '' }}
         run: |
           python3 -m crawler.pipeline \
             --sites qimao,qidian,ciweimao,sfacg \

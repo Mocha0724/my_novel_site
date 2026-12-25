@@ -17,10 +17,9 @@ from urllib.parse import urlparse
 
 # 部分站点(刺猬猫/起点)会对带爬虫标识的 UA 直接返回精简页或 404，默认用桌面浏览器 UA；
 # 如需声明身份可设环境变量 NOVELINDEX_UA="... NovelIndexBot/0.1"
-DEFAULT_UA = os.environ.get(
-    "NOVELINDEX_UA",
+DEFAULT_UA = (os.environ.get("NOVELINDEX_UA") or "").strip() or (
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
-    "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 )
 
 _META_CHARSET = re.compile(rb'charset=["\']?\s*([a-zA-Z0-9_\-]+)', re.I)
