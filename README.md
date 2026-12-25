@@ -6,6 +6,7 @@
 - 站点根目录：`site/`（纯静态，零依赖，可直接丢到 GitHub Pages）
 - 采集与构建：`crawler/`（Python 3.10+，只用标准库，无需 `pip install`）
 - 自动化：`.github/workflows/deploy.yml`（定时采集 → 构建分片 → 部署 Pages）
+- 线上地址：<https://mocha0724.github.io/my_novel_site/>（首次部署 2026-12-25，共 933 部 / 4 站 / 15 类）
 
 ---
 
@@ -13,7 +14,7 @@
 
 1. 把本仓库推到 GitHub（默认分支 `main`）。
 2. 仓库 **Settings → Pages → Build and deployment → Source** 选 **GitHub Actions**。
-3. **Actions** 页签里等 `crawl-build-deploy` 跑完（首次约 3–6 分钟），页面地址会出现在部署任务里：
+3. **Actions** 页签里等 `crawl-build-deploy` 跑完（首次约 10–15 分钟：4 个站点限速采集、约 300 个详情页），页面地址会出现在部署任务里：
    `https://<用户名>.github.io/my_novel_site/`
 
 之后每次 push 到 `main`、或每周一 UTC 03:00（北京时间 11:00）都会自动重跑；也可以在 Actions 里手动
